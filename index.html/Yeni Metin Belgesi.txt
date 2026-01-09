@@ -1,0 +1,38 @@
+<h2>Sipariþ Formu</h2>
+
+<form onsubmit="sendWhatsApp(); return false;">
+
+<input type="text" id="urun" placeholder="Ürün" required><br><br>
+<input type="number" id="adet" placeholder="Adet" required><br><br>
+<input type="text" id="adsoyad" placeholder="Ad Soyad" required><br><br>
+<input type="tel" id="telefon" placeholder="Telefon" required><br><br>
+<textarea id="adres" placeholder="Adres" required></textarea><br><br>
+<textarea id="not" placeholder="Not"></textarea><br><br>
+
+<button type="submit">Sipariþi WhatsApp’tan Gönder</button>
+
+</form>
+
+<script>
+function sendWhatsApp() {
+  const urun = encodeURIComponent(document.getElementById("urun").value);
+  const adet = encodeURIComponent(document.getElementById("adet").value);
+  const adsoyad = encodeURIComponent(document.getElementById("adsoyad").value);
+  const telefon = encodeURIComponent(document.getElementById("telefon").value);
+  const adres = encodeURIComponent(document.getElementById("adres").value);
+  const not = encodeURIComponent(document.getElementById("not").value);
+
+  const phone = "90XXXXXXXXXX"; // KENDÝ NUMARANI YAZ
+
+  const message = `Merhaba, sipariþ detaylarým:
+Ürün: ${urun}
+Adet: ${adet}
+Ad Soyad: ${adsoyad}
+Telefon: ${telefon}
+Adres: ${adres}
+Not: ${not}`;
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
